@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: 'Secure Blog' }) %>
+<h1>Latest posts</h1>
+<form action="/" method="get" class="search">
+  <label for="q">Search posts</label>
+  <input id="q" name="q" value="<%= q %>">
+  <button>Search</button>
+</form>
+<% if (q) { %>
+  <p>Results for: <strong><%= q %></strong></p>
+<% } %>
+<% if (posts.length === 0) { %>
+  <p>No posts found.</p>
+<% } %>
+<% posts.forEach(function (p) { %>
+  <article>
+    <h2><a href="/posts/<%= p.id %>"><%= p.title %></a></h2>
+    <p class="meta">by <%= p.author %> on <%= p.created_at %></p>
+  </article>
+<% }) %>
+<%- include('partials/footer') %>

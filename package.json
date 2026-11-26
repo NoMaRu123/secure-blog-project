@@ -1,0 +1,23 @@
+{
+  "name": "secure-blog-project",
+  "version": "1.0.0",
+  "description": "Simple blog app used to compare insecure and secure web code",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "seed": "node db/seed.js",
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}

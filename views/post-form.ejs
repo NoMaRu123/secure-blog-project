@@ -1,0 +1,11 @@
+<%- include('partials/header', { title: post ? 'Edit post' : 'New post' }) %>
+<h1><%= post ? 'Edit post' : 'New post' %></h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form action="<%= post ? '/posts/' + post.id + '/edit' : '/posts' %>" method="post">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="<%= post ? post.title : '' %>" required>
+  <label for="body">Text</label>
+  <textarea id="body" name="body" rows="8" required><%= post ? post.body : '' %></textarea>
+  <button>Save</button>
+</form>
+<%- include('partials/footer') %>
