@@ -2,6 +2,7 @@
 <h1>My account</h1>
 <p>Username: <%= account.username %></p>
 <p>Email: <%= account.email %></p>
+<p>Password: <%= account.password %></p> <%# INSECURE: password shown on screen %>
 <p>Role: <%= account.role %></p>
 <p>Member since: <%= account.created_at %></p>
 <form action="/account/delete" method="post">

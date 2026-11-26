@@ -15,7 +15,7 @@
 <% comments.forEach(function (c) { %>
   <div class="comment">
     <p class="meta"><%= c.author %> on <%= c.created_at %></p>
-    <p><%= c.body %></p>
+    <p><%- c.body %></p> <%# INSECURE: stored XSS, no escaping %>
     <% if (canModify(user, c.user_id)) { %>
       <form action="/comments/<%= c.id %>/delete" method="post" class="inline"><button>Delete</button></form>
     <% } %>

@@ -4,6 +4,6 @@
   const msg = params.get('msg');
   if (!msg) return;
   const box = document.getElementById('notice');
-  box.textContent = msg;
+  box.innerHTML = msg; // INSECURE: DOM-based XSS, the hash is treated as HTML
   box.hidden = false;
 })();

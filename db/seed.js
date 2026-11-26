@@ -2,7 +2,6 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
-const bcrypt = require('bcryptjs');
 
 const file = path.resolve(process.env.DB_FILE || 'db/blog.db');
 if (fs.existsSync(file)) fs.unlinkSync(file);
@@ -11,7 +10,7 @@ const db = require('./database').getInstance();
 db.exec(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
 
 const addUser = db.prepare(
-  'INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)'
+  'INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, ?)'
 );
 const users = [
   ['admin', 'admin@example.com', 'Admin123!', 'admin'],
@@ -19,7 +18,7 @@ const users = [
   ['bob', 'bob@example.com', 'Bob123!', 'user'],
 ];
 for (const [username, email, password, role] of users) {
-  addUser.run(username, email, bcrypt.hashSync(password, 10), role);
+  addUser.run(username, email, password, role); // INSECURE: no hashing
 }
 
 const addPost = db.prepare('INSERT INTO posts (user_id, title, body) VALUES (?, ?, ?)');

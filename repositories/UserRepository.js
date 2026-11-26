@@ -10,14 +10,21 @@ class UserRepository {
     return this.db.prepare('SELECT * FROM users WHERE username = ?').get(username);
   }
 
-  findById(id) {
-    return this.db.prepare('SELECT id, username, email, role, created_at FROM users WHERE id = ?').get(id);
+  // INSECURE: user input is glued straight into the SQL string (SQL injection)
+  findByCredentials(username, password) {
+    const sql = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'";
+    return this.db.prepare(sql).get();
   }
 
-  create(username, email, passwordHash) {
+  // INSECURE: returns every column, including the plain-text password
+  findById(id) {
+    return this.db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+  }
+
+  create(username, email, password) {
     const result = this.db
-      .prepare('INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)')
-      .run(username, email, passwordHash);
+      .prepare('INSERT INTO users (username, email, password) VALUES (?, ?, ?)')
+      .run(username, email, password);
     return result.lastInsertRowid;
   }
 

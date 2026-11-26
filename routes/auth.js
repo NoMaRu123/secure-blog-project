@@ -1,6 +1,5 @@
 // Register, log in, log out, and delete your own account.
 const express = require('express');
-const bcrypt = require('bcryptjs');
 const UserRepository = require('../repositories/UserRepository');
 const { requireLogin } = require('../middleware/auth');
 
@@ -19,7 +18,7 @@ router.post('/register', (req, res) => {
   if (users.findByUsername(username)) {
     return res.status(400).render('register', { error: 'That username is taken.' });
   }
-  users.create(username, email, bcrypt.hashSync(password, 10));
+  users.create(username, email, password); // INSECURE: plain-text password
   res.redirect('/login#msg=Account created, please log in');
 });
 
@@ -29,8 +28,8 @@ router.get('/login', (req, res) => {
 
 router.post('/login', (req, res) => {
   const { username, password } = req.body;
-  const user = users.findByUsername(username || '');
-  if (!user || !bcrypt.compareSync(password || '', user.password_hash)) {
+  const user = users.findByCredentials(username, password); // INSECURE: SQL injection
+  if (!user) {
     return res.status(401).render('login', { error: 'Invalid username or password.' });
   }
   req.session.user = { id: user.id, username: user.username, role: user.role };

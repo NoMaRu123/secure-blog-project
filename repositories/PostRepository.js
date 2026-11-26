@@ -14,10 +14,10 @@ class PostRepository {
     return this.db.prepare(`${SELECT_WITH_AUTHOR} ORDER BY posts.created_at DESC`).all();
   }
 
+  // INSECURE: search term concatenated into the SQL (UNION-based SQL injection)
   search(term) {
-    return this.db
-      .prepare(`${SELECT_WITH_AUTHOR} WHERE posts.title LIKE ? OR posts.body LIKE ? ORDER BY posts.created_at DESC`)
-      .all(`%${term}%`, `%${term}%`);
+    const sql = `${SELECT_WITH_AUTHOR} WHERE posts.title LIKE '%${term}%' OR posts.body LIKE '%${term}%'`;
+    return this.db.prepare(sql).all();
   }
 
   findById(id) {

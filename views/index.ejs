@@ -6,7 +6,7 @@
   <button>Search</button>
 </form>
 <% if (q) { %>
-  <p>Results for: <strong><%= q %></strong></p>
+  <p>Results for: <strong><%- q %></strong></p> <%# INSECURE: reflected XSS, no escaping %>
 <% } %>
 <% if (posts.length === 0) { %>
   <p>No posts found.</p>
