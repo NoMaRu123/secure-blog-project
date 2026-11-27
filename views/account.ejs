@@ -5,6 +5,7 @@
 <p>Role: <%= account.role %></p>
 <p>Member since: <%= account.created_at %></p>
 <form action="/account/delete" method="post">
+  <%- include('partials/csrf') %>
   <p>Deleting your account also deletes all your posts and comments. This cannot be undone.</p>
   <button class="danger">Delete my account</button>
 </form>

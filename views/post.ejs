@@ -6,7 +6,7 @@
   <% if (canModify(user, post.user_id)) { %>
     <p>
       <a href="/posts/<%= post.id %>/edit">Edit</a>
-      <form action="/posts/<%= post.id %>/delete" method="post" class="inline"><button>Delete</button></form>
+      <form action="/posts/<%= post.id %>/delete" method="post" class="inline"><%- include('partials/csrf') %><button>Delete</button></form>
     </p>
   <% } %>
 </article>
@@ -17,13 +17,14 @@
     <p class="meta"><%= c.author %> on <%= c.created_at %></p>
     <p><%= c.body %></p>
     <% if (canModify(user, c.user_id)) { %>
-      <form action="/comments/<%= c.id %>/delete" method="post" class="inline"><button>Delete</button></form>
+      <form action="/comments/<%= c.id %>/delete" method="post" class="inline"><%- include('partials/csrf') %><button>Delete</button></form>
     <% } %>
   </div>
 <% }) %>
 
 <% if (user) { %>
   <form action="/posts/<%= post.id %>/comments" method="post">
+    <%- include('partials/csrf') %>
     <label for="comment">Add a comment</label>
     <textarea id="comment" name="body" required></textarea>
     <button>Post comment</button>

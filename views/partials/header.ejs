@@ -14,7 +14,7 @@
     <% if (user) { %>
       <a href="/posts/new">New post</a>
       <a href="/account"><%= user.username %><% if (user.role === 'admin') { %> (admin)<% } %></a>
-      <form action="/logout" method="post" class="inline"><button>Log out</button></form>
+      <form action="/logout" method="post" class="inline"><%- include('csrf') %><button>Log out</button></form>
     <% } else { %>
       <a href="/login">Log in</a>
       <a href="/register">Register</a>

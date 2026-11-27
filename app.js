@@ -26,6 +26,10 @@ app.use((req, res, next) => {
   next();
 });
 
+const { csrfToken, verifyCsrf } = require('./middleware/csrf');
+app.use(csrfToken);
+app.use(verifyCsrf);
+
 app.use(authRoutes);
 app.use(postRoutes);
 
