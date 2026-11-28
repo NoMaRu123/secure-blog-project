@@ -1,0 +1,30 @@
+<%- include('partials/header', { title: 'Security monitoring' }) %>
+<h1>Security monitoring</h1>
+
+<h2>Alerts</h2>
+<% if (alerts.length === 0) { %>
+  <p>No alerts.</p>
+<% } %>
+<% alerts.forEach(function (a) { %>
+  <p class="error"><strong><%= a.created_at %></strong> <%= a.event %> from <%= a.ip %>: <%= a.detail %></p>
+<% }) %>
+
+<h2>Events in the last 24 hours</h2>
+<table>
+  <tr><th>Event</th><th>Level</th><th>Count</th></tr>
+  <% counts.forEach(function (c) { %>
+    <tr><td><%= c.event %></td><td><%= c.level %></td><td><%= c.count %></td></tr>
+  <% }) %>
+</table>
+
+<h2>Latest 50 entries</h2>
+<table>
+  <tr><th>Time (UTC)</th><th>Level</th><th>Event</th><th>User</th><th>IP</th><th>Detail</th></tr>
+  <% recent.forEach(function (r) { %>
+    <tr class="level-<%= r.level %>">
+      <td><%= r.created_at %></td><td><%= r.level %></td><td><%= r.event %></td>
+      <td><%= r.user_id || '-' %></td><td><%= r.ip %></td><td><%= r.detail %></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('partials/footer') %>

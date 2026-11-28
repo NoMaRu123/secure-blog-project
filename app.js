@@ -3,15 +3,21 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const helmet = require('helmet');
 
 const authRoutes = require('./routes/auth');
 const postRoutes = require('./routes/posts');
+const adminRoutes = require('./routes/admin');
+const { logEvent } = require('./security/logger');
 
 const app = express();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+app.use(helmet({
+  contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } },
+}));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
@@ -32,6 +38,7 @@ app.use(verifyCsrf);
 
 app.use(authRoutes);
 app.use(postRoutes);
+app.use(adminRoutes);
 
 app.use((req, res) => {
   res.status(404).render('error', { message: 'Page not found.' });
@@ -39,6 +46,7 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
+  logEvent(req, 'SERVER_ERROR', 'ERROR', err.message);
   res.status(500).render('error', { message: 'Something went wrong.' });
 });
 

@@ -13,6 +13,7 @@
   <nav>
     <% if (user) { %>
       <a href="/posts/new">New post</a>
+      <% if (user.role === 'admin') { %><a href="/admin/logs">Monitoring</a><% } %>
       <a href="/account"><%= user.username %><% if (user.role === 'admin') { %> (admin)<% } %></a>
       <form action="/logout" method="post" class="inline"><%- include('csrf') %><button>Log out</button></form>
     <% } else { %>

@@ -15,3 +15,7 @@ button { margin-top: 8px; padding: 6px 14px; cursor: pointer; }
 .danger { background: #b00020; color: #fff; border: 0; }
 .search { display: flex; gap: 8px; align-items: end; }
 .search label { margin: 0; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { border: 1px solid #ddd; padding: 4px 6px; text-align: left; }
+.level-WARN { background: #fff8e1; }
+.level-ALERT, .level-ERROR { background: #fdecea; }

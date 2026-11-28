@@ -3,6 +3,7 @@ const express = require('express');
 const PostRepository = require('../repositories/PostRepository');
 const CommentRepository = require('../repositories/CommentRepository');
 const { requireLogin, canModify } = require('../middleware/auth');
+const { logEvent } = require('../security/logger');
 
 const router = express.Router();
 const posts = new PostRepository();
@@ -19,6 +20,7 @@ function loadPost(req, res, next) {
 // Only the owner or an admin gets past this.
 function ownerOrAdmin(req, res, next) {
   if (!canModify(req.session.user, req.post.user_id)) {
+    logEvent(req, 'ACCESS_DENIED', 'WARN', 'post id=' + req.post.id);
     return res.status(403).render('error', { message: 'You are not allowed to do that.' });
   }
   next();
@@ -40,6 +42,7 @@ router.post('/posts', requireLogin, (req, res) => {
     return res.status(400).render('post-form', { post: null, error: 'Title and text are required.' });
   }
   const id = posts.create(req.session.user.id, title, body);
+  logEvent(req, 'POST_CREATED', 'INFO', 'post id=' + id);
   res.redirect('/posts/' + id);
 });
 
@@ -57,11 +60,13 @@ router.post('/posts/:id/edit', requireLogin, loadPost, ownerOrAdmin, (req, res) 
     return res.status(400).render('post-form', { post: req.post, error: 'Title and text are required.' });
   }
   posts.update(req.post.id, title, body);
+  logEvent(req, 'POST_UPDATED', 'INFO', 'post id=' + req.post.id);
   res.redirect('/posts/' + req.post.id);
 });
 
 router.post('/posts/:id/delete', requireLogin, loadPost, ownerOrAdmin, (req, res) => {
   posts.delete(req.post.id);
+  logEvent(req, 'POST_DELETED', 'INFO', 'post id=' + req.post.id);
   res.redirect('/#msg=Post deleted');
 });
 
@@ -74,9 +79,11 @@ router.post('/comments/:id/delete', requireLogin, (req, res) => {
   const comment = comments.findById(req.params.id);
   if (!comment) return res.status(404).render('error', { message: 'Comment not found.' });
   if (!canModify(req.session.user, comment.user_id)) {
+    logEvent(req, 'ACCESS_DENIED', 'WARN', 'comment id=' + comment.id);
     return res.status(403).render('error', { message: 'You are not allowed to do that.' });
   }
   comments.delete(comment.id);
+  logEvent(req, 'COMMENT_DELETED', 'INFO', 'comment id=' + comment.id);
   res.redirect('/posts/' + comment.post_id);
 });
 
