@@ -162,3 +162,7 @@ vite.config.ts.timestamp-*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Playwright test output
+playwright-report/
+test-results/

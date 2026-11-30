@@ -15,6 +15,9 @@ router.post('/register', (req, res) => {
   if (!username || !email || !password) {
     return res.status(400).render('register', { error: 'All fields are required.' });
   }
+  if (users.findByEmail(email)) {
+    return res.status(400).render('register', { error: 'That email is already registered.' });
+  }
   if (users.findByUsername(username)) {
     return res.status(400).render('register', { error: 'That username is taken.' });
   }

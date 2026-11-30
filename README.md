@@ -92,6 +92,7 @@ routes/
 middleware/auth.js      Log-in and ownership checks
 views/                  EJS pages
 public/                 CSS and browser JavaScript
+tests/                  Playwright functional and security tests
 ```
 
 ## Features
@@ -103,11 +104,35 @@ public/                 CSS and browser JavaScript
 - Admin can delete any post or comment
 - Delete your own account and all your data (right to be forgotten)
 
+## Running the tests
+
+The automated tests use Playwright (`tests/functional.spec.js` and `tests/security.spec.js`). They start their own copy of the app on port 3100 with a fresh database, so stop `npm start` first, otherwise the database file is locked.
+
+```bash
+npm install --no-save @playwright/test
+npx playwright install chromium
+npx playwright test
+npx playwright show-report      # opens the results in the browser
+```
+
+Run them on each branch. What to expect:
+
+| Branch | Result |
+|---|---|
+| `secure` | Every test passes |
+| `insecure` | The functional tests pass and the 10 security tests fail. Each failure is an attack that worked. The admin monitoring tests are skipped. |
+| `main` | Only the CSRF and Content-Security-Policy tests fail, because those are added on `secure` |
+
+`--no-save` keeps `package.json` the same on every branch. Run the first two lines again after any `npm install`, because npm removes packages that are not listed in `package.json`.
+
+The branches were also scanned with OWASP ZAP (Automated Scan against `http://localhost:3000`) and Lighthouse (Chrome DevTools, desktop).
+
 ## Troubleshooting
 
 - **`npm install` fails on `better-sqlite3`**: use a Node LTS version (20, 22 or 24). Prebuilt files exist for these, so nothing needs compiling.
 - **Port 3000 already in use**: change `PORT` in `.env`.
 - **Login does not work after switching branch**: run `npm run seed` again.
+- **`EBUSY` when seeding or testing**: the app is still running and has the database open. Stop it with Ctrl+C (or `Stop-Process -Name node` in PowerShell).
 
 ## Licence
 
