@@ -24,6 +24,10 @@ class UserRepository {
   delete(id) {
     this.db.prepare('DELETE FROM users WHERE id = ?').run(id);
   }
+
+  findByEmail(email) {
+    return this.db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+  }
 }
 
 module.exports = UserRepository;
