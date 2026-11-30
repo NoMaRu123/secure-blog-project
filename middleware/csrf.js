@@ -11,7 +11,7 @@ function csrfToken(req, res, next) {
 
 function verifyCsrf(req, res, next) {
     if (req.method !== 'POST') return next();
-    const sent = Buffer.from(req.body._csrf || '');
+    const sent = Buffer.from(req.body?._csrf || '');
     const expected = Buffer.from(req.session.csrfToken || '');
     if (expected.length === 0 || sent.length !== expected.length || 
         !crypto.timingSafeEqual(sent, expected)) {
