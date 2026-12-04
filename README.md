@@ -18,6 +18,7 @@ The same app exists in three branches:
 - Express 5 with EJS templates
 - SQLite3 through `better-sqlite3` (no database server to install)
 - `express-session` for log-in sessions, `bcryptjs` for password hashing
+- `helmet` for security headers (secure branch)
 
 ## Prerequisites
 
@@ -72,7 +73,7 @@ When you switch branch, run `npm install` and `npm run seed` again, because each
 | Name | What it does | Default |
 |---|---|---|
 | `PORT` | Port the app listens on | `3000` |
-| `SESSION_SECRET` | Secret used to sign the session cookie | none, set your own |
+| `SESSION_SECRET` | Secret used to sign the session cookie | none, set your own (secure branch falls back to a random one per run) |
 | `DB_FILE` | Path to the SQLite database file | `db/blog.db` |
 
 `.env` is listed in `.gitignore` so real secrets never reach GitHub. Only `.env.example` is committed.
@@ -89,7 +90,13 @@ repositories/           One class per table, holds all the SQL
 routes/
   auth.js               Register, log in, log out, account, delete account
   posts.js              Home, search, posts, comments
-middleware/auth.js      Log-in and ownership checks
+  admin.js              Admin monitoring page (secure branch)
+middleware/
+  auth.js               Log-in and ownership checks
+  csrf.js               CSRF tokens (secure branch)
+security/
+  logger.js             Security event logging (secure branch)
+  monitor.js            Brute-force alerts and dashboard data (secure branch)
 views/                  EJS pages
 public/                 CSS and browser JavaScript
 tests/                  Playwright functional and security tests

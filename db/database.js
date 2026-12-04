@@ -1,4 +1,4 @@
-// Singleton: the whole app shares ONE database connection.
+// Singleton: the whole app shares one database connection.
 const path = require('path');
 const BetterSqlite3 = require('better-sqlite3');
 

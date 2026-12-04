@@ -2,8 +2,7 @@
 <h1>Log in</h1>
 <% if (error) { %><p class="error"><%= error %></p><% } %>
 <form action="/login" method="post">
-    <%- include('partials/csrf') %>
-
+  <%- include('partials/csrf') %>
   <label for="username">Username</label>
   <input id="username" name="username" required>
   <label for="password">Password</label>

@@ -2,7 +2,7 @@
 <h1><%= post ? 'Edit post' : 'New post' %></h1>
 <% if (error) { %><p class="error"><%= error %></p><% } %>
 <form action="<%= post ? '/posts/' + post.id + '/edit' : '/posts' %>" method="post">
-    <%- include('partials/csrf') %>
+  <%- include('partials/csrf') %>
   <label for="title">Title</label>
   <input id="title" name="title" value="<%= post ? post.title : '' %>" required>
   <label for="body">Text</label>

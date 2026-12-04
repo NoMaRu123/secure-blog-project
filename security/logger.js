@@ -1,4 +1,4 @@
-// Security logging: every important event goes to a log file AND the logs table.
+// Security logging: every important event goes to a log file and the logs table.
 const fs = require('fs');
 const path = require('path');
 const Database = require('../db/database');
@@ -14,12 +14,12 @@ function clean(value) {
 
 function logEvent(req, event, level = 'INFO', detail = '') {
   const entry = {
-    time: new Date().toISOString(),          // WHEN
-    level,                                    // HOW SERIOUS: INFO, WARN, ALERT
-    event,                                    // WHAT happened, e.g. LOGIN_FAILED
-    userId: req.session?.user?.id ?? null,    // WHO (if logged in)
-    ip: req.ip,                               // WHERE from
-    detail: clean(detail),                    // extra info (never passwords or tokens)
+    time: new Date().toISOString(),          // when
+    level,                                    // INFO, WARN, ERROR or ALERT
+    event,                                    // what happened, e.g. LOGIN_FAILED
+    userId: req.session?.user?.id ?? null,    // who, if logged in
+    ip: req.ip,                               // where from
+    detail: clean(detail),                    // never passwords or tokens
   };
 
   fs.appendFileSync(LOG_FILE, JSON.stringify(entry) + '\n');

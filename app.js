@@ -9,13 +9,13 @@ const helmet = require('helmet');
 const authRoutes = require('./routes/auth');
 const postRoutes = require('./routes/posts');
 const adminRoutes = require('./routes/admin');
+const { csrfToken, verifyCsrf } = require('./middleware/csrf');
 const { logEvent } = require('./security/logger');
 
 const app = express();
 
-// The secret that signs session cookies comes from .env, never from the code.
-// If it is missing, use a random one for this run (everyone is logged out on restart)
-// instead of a guessable default.
+// Session secret comes from .env. Without one, a random secret is used for this run
+// (sessions end on restart) rather than a guessable default.
 const sessionSecret = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 if (!process.env.SESSION_SECRET) {
   console.warn('[WARN] SESSION_SECRET is not set in .env, using a random secret for this run');
@@ -51,7 +51,6 @@ app.use((req, res, next) => {
   next();
 });
 
-const { csrfToken, verifyCsrf } = require('./middleware/csrf');
 app.use(csrfToken);
 app.use(verifyCsrf);
 
